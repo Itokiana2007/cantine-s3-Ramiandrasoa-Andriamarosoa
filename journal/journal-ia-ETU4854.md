@@ -9,10 +9,8 @@
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-18 14:20 | Claude | Écris une fonction PHP statique qui vérifie si une date de début respecte un délai minimum de 2 jours après la date du jour, en utilisant la fonction ecart(), et retourne null si la règle est respectée ou un message d'erreur sinon. | La fonction que j'ai mis dans le code | 5fa09c3 |
-
-
-| 2 | 2026-12-18 14:44 | Claude | Que signifient les lignes `<<<<<<<` et `=======` dans un fichier après `git pull` ? | **Gardée.** Explication du contenu de chaque côté du conflit. J'ai résolu le conflit moi-même avec Tahina dans `public/index.php`. | Page rechargée après la résolution : formulaire et liste visibles | 71d3e8a |
+| 1 | 2026-12-18 14:20 | Claude | Écris une fonction PHP statique qui vérifie si une date de début respecte un délai minimum de 2 jours après la date du jour, en utilisant la fonction ecart(), et retourne null si la règle est respectée ou un message d'erreur sinon | La fonction que j'ai mis dans le code (gardee car j'ai fait le prompt assez precis et je trouve que ca a fait ce que je voulais) | 5fa09c3 |
+| 2 | 2026-12-18 14:40 | Claude | Écris moi une fonction PHP statique qui vérifie si l'écart entre deux dates respecte un délai minimum de 2 jours et retourne un message d'erreur si ce n'est pas le cas, sinon null. | fonction verfier dans `Disponibilite.php` (gardee car j'ai verifie ce que fait self::ecart sur google , c'est ce que je demande) | | 71d3e8a |
 | 3 | 2026-12-18 15:22 | ChatGPT | Écris le calcul de 10 % et l'arrondi à la centaine supérieure en PHP, avec des entiers | **Modifiée.** La réponse utilisait `intdiv($montant, 100) * 100`, qui arrondit vers le **bas** (4 950 devient 4 900). J'ai changé en `intdiv($montant + 99, 100) * 100`. La partie sur le pourcentage avec `intdiv` est restée. | N2-05 : montant attendu 5 000 Ar. Avant : 4 900 Ar. Après : 5 000 Ar. N2-08 et N2-09 aussi corrects. | a47c3e9 |
 
 ## Bilan personnel

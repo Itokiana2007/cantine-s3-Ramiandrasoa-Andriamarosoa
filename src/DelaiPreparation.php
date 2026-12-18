@@ -20,7 +20,6 @@ final class DelaiPreparation
     public static function verifier(string $dateJour, string $dateDebut): ?string
     {
         $ecart = self::ecart($dateJour, $dateDebut);
-
         if ($ecart < self::DELAI_MINIMUM) {
             return sprintf(
                 'R3 : le premier jour (%s) doit tomber au moins %d jours après la date du jour (%s).',
@@ -29,7 +28,6 @@ final class DelaiPreparation
                 $dateJour
             );
         }
-
         return null;
     }
 }
