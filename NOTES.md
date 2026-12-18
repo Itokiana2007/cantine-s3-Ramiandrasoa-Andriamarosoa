@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | Ramiandrasoa Balita Itokiana | ETU4643 | Itokiana2007 |
+| Étudiant B | Andriamarosoa Harena Fanamby Martchella| ETU4854 | Martch4854 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Itokiana2007/cantine-s3-Ramiandrasoa-Andriamarosoa.git
 
 ---
 
@@ -88,12 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Le navigateur peut être contourné : on peut modifier la page.
+2. Elle est appliquée dans Disponibilite::couvertsReserves(), dans la requête SQL, avec la condition statut = 'confirmee'. Si on l'oubliait, les réservations annulées occuperaient encore des places.
+3. Une saisie peut violer plusieurs règles à la fois.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Entiers et non flottants : en PHP, 0.1 + 0.2 == 0.3 donne faux, car les flottants sont stockés en binaire et 0.1 n'a pas de représentation exacte.
+2. Annuler plutôt que supprimer : on garde l'historique. Avec une suppression, on perdrait la date d'annulation . 
+3. le résultat ne dépend plus du jour où on les lance.

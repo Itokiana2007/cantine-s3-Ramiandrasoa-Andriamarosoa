@@ -6,7 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Validation;
-
+use App\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -74,5 +74,22 @@ Flight::route('POST /reserver', function () {
 });
 
 
+
+// T6 : annulation avec remboursement (R8).
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $dateJour = trim((string) (Flight::request()->data['date_jour'] ?? ''));
+
+    [$ok, $message] = Annulation::annuler($pdo, $id, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $ok ? 'succes' : 'erreur',
+        'saisie' => [],
+        'dateJour' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateJour) ? $dateJour : '2026-03-02',
+    ]);
+});
 
 Flight::start();
