@@ -7,7 +7,9 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Validation;
 use App\Annulation;
-
+use App\DelaiPreparation; 
+use App\Disponibilite; 
+use App\Prix; 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
