@@ -24,3 +24,14 @@
 
 Meilleur compréhension des branches sur github pour ne pas écraser le travail de l'autre si jamais. J'ai appris également l'existence de composer (qui n'a pas fonctionné pour mon projet); j'ai lancé avec /opt/lampp/bin/php -S localhost:8001 -t public.
 J'ai appris l'existence de ce genre de syntaxe suite à une réponse de Claude : @return array{0: bool, 1: string}
+J'ai appris qu'on pouvait faire : 
+```php 
+$stmt = $pdo->prepare(
+            "UPDATE reservations
+             SET statut = 'annulee', date_annulation = :dateJour, remboursement = :remb
+             WHERE id = :id"
+        );
+        $stmt->execute([':dateJour' => $dateJour, ':remb' => $remboursement, ':id' => $id]);
+
+```
+pour compléter la requête comme avec les "?" en java 
