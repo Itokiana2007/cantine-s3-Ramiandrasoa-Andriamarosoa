@@ -10,6 +10,8 @@ use App\Annulation;
 use App\DelaiPreparation; 
 use App\Disponibilite; 
 use App\Prix; 
+use App\ChevauchementClient;
+
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
@@ -57,6 +59,11 @@ Flight::route('POST /reserver', function () {
     if ($erreur === null) {
         $erreur = Disponibilite::verifier($pdo, $debut, $fin, (int) $couverts);
     }
+
+        if ($erreur === null) {
+        $erreur = ChevauchementClient::verifier($pdo, $client, $debut, $fin);
+    }
+
 
     if ($erreur === null) {
         $montant = Prix::calculer($pdo, $menu, (int) $couverts, $debut, $fin, $dateJour);

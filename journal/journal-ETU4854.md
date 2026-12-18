@@ -21,10 +21,10 @@
 
 ## Difficultés rencontrées
 
-- **Push refusé.** Tahina avait poussé avant moi : message « rejected ... fetch first ». Solution : `git pull`, puis `git push` (étape « push refusé » de `AIDE-GIT.md`).
-- **Réservations annulées dans R4.** Ma requête additionnait toutes les lignes. Il fallait ajouter `statut = 'confirmee'`. Le cas N1-22 (80 + 40 = 120) l'a montré.
-- **Arrondi.** J'avais fait un arrondi vers le bas : 4 950 Ar devenait 4 900 Ar au lieu de 5 000 Ar (cas N2-05).
-
 ## Apprentissages
-
-J'ai compris l'ordre de calcul : base, majoration, remise, puis arrondi. Si on arrondit avant la remise, le montant final change. J'ai aussi compris que le travail en binôme sert surtout à tester le code de l'autre : mes erreurs, c'est Tahina qui les a trouvées.
+J'ai mieux appris a travailler avec les branches GitHub.
+J'ai aussi appris l'utilite de declare(strict_types=1)
+J'ai aussi appris c'est quoi fetchColumn
+J'ai decouvvert l'existance de intdiv
+J'ai d'autant plus approfondi mes connaissances en sqLite
+J'ai aussi appris a mieux communiquer avec mon binome
