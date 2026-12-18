@@ -10,6 +10,8 @@ use PDO;
 final class Prix
 {
     public const MAJORATION_EXPRESS_POURCENT = 10;
+    public const REMISE_GRAND_GROUPE_POURCENT = 10;
+    public const SEUIL_GRAND_GROUPE = 100;
 
     public static function nombreJours(string $dateDebut, string $dateFin): int
     {
@@ -47,6 +49,15 @@ final class Prix
         return 0;
     }
 
+    public static function remise(int $montantApresMajoration, int $repas): int
+    {
+        if ($repas >= self::SEUIL_GRAND_GROUPE) {
+            return intdiv($montantApresMajoration * self::REMISE_GRAND_GROUPE_POURCENT, 100);
+        }
+
+        return 0;
+    }
+
 
     public static function calculer(
         PDO $pdo,
@@ -62,6 +73,12 @@ final class Prix
 
         $base = self::base($repas, $prixCouvert);
 
-        return $base + self::majoration($base, $ecart);
+        // return $base + self::majoration($base, $ecart);
+
+        $apresMajoration = $base + self::majoration($base, $ecart);
+        return $apresMajoration - self::remise($apresMajoration, $repas);
     }
+
+
+
 }
