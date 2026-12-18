@@ -12,7 +12,7 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 13:50 | Dépôt public créé, premier commit « Projet de départ » | 3e7a1b0 | Page d'accueil affichée | Miora a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
-| 2026-12-18 14:40 | Niveau 1 , mise en place des règles R1 et R2 pour le formulaire |  | N1-01-08 |  |
+| 2026-12-18 14:40 | Niveau 1 , mise en place des règles R1 et R2 pour le formulaire |  | N1-01-08 | 4f09563 |
 
 
 ## Difficultés rencontrées
