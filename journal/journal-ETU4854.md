@@ -17,6 +17,7 @@
 | 2026-12-21 14:45 | T3 : R4 j'ai cree `src/Disponibilite.php` |  | | Relu par |
 | 2026-12-21 14:14 | R5 j'ai cree `src/Prix.php` |  | | Relu par |
 | 2026-12-21 14:19 | R6 j'ajoute une fonction remise dans `prix.php` |  | | Relu par |
+| 2026-12-21 14:29 | R6 j'ajoute une fonction arrondir dans `prix.php` |  | | Relu par |
 
 ## Difficultés rencontrées
 

@@ -14,6 +14,3 @@
 | 3 | 2026-12-18 15:22 | ChatGPT | donnes moi un bloc de code qui fait en sorte que si aucune erreur n'est détectée, calcule le montant de la réservation, enregistre ses informations dans la base de données avec une requête préparée, puis affiche un message de confirmation contenant son numéro et son montant. |  | gardee |  |
 
 ## Bilan personnel
-
-- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : l'arrondi (n° 3). L'IA a donné un arrondi vers le bas. Le cas N2-05, avec sa valeur de 5 000 Ar, l'a montré tout de suite.
-- Une partie de mon code que je sais expliquer sans l'aide de l'IA : la boucle de R4. Pour chaque jour de la période, j'additionne les couverts des réservations confirmées qui contiennent ce jour, puis je compare à 120.

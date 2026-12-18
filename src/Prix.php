@@ -58,6 +58,11 @@ final class Prix
         return 0;
     }
 
+    public static function arrondir(int $montant): int
+    {
+        return intdiv($montant + 99, 100) * 100;
+    }
+
 
     public static function calculer(
         PDO $pdo,
@@ -75,8 +80,12 @@ final class Prix
 
         // return $base + self::majoration($base, $ecart);
 
+        // $apresMajoration = $base + self::majoration($base, $ecart);
+        // return $apresMajoration - self::remise($apresMajoration, $repas);
+
         $apresMajoration = $base + self::majoration($base, $ecart);
-        return $apresMajoration - self::remise($apresMajoration, $repas);
+        $apresRemise = $apresMajoration - self::remise($apresMajoration, $repas);
+        return self::arrondir($apresRemise);
     }
 
 
