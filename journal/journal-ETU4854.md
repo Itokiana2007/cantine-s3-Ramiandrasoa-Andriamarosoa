@@ -14,7 +14,10 @@
 |---|---|---|---|---|
 | 2026-12-18 14:27 | Clone du dépôt, `composer install`, `php bin/init-db.php`, page affichée | .. | Page d'accueil affichée |  |
 | 2026-12-21 14:36 | T3 : R3 j'ai cree `src/DelaiPreparation.php` |  | | Relu par |
-| 2026-12-21 14:36 | T3 : R4 j'ai cree `src/Disponibilite.php` |  | | Relu par |
+| 2026-12-21 14:45 | T3 : R4 j'ai cree `src/Disponibilite.php` |  | | Relu par |
+| 2026-12-21 14:14 | R5 j'ai cree `src/Prix.php` |  | | Relu par |
+| 2026-12-21 14:19 | R6 j'ajoute une fonction remise dans `prix.php` |  | | Relu par |
+| 2026-12-21 14:29 | R6 j'ajoute une fonction arrondir dans `prix.php` |  | | Relu par |
 
 ## Difficultés rencontrées
 
