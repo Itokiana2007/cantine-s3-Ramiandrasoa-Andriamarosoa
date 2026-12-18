@@ -80,8 +80,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
-
+On a décidé de travailler sur des branches différentes à chaque niveau et de merge quand on est vraiment sûr que chaque fonctionnalité marche correctement. On a pas fait tout les tests pour "optimiser" notre temps. L'utilisation d'intelligence artificielle était fortement présente dans le projet (mis à part les journaux évidemment).Vu le temps qui nous restait on a essayé de finir le bonus sans l'aide d'IA.   
 ---
 
 ## Réponses aux questions de réflexion
