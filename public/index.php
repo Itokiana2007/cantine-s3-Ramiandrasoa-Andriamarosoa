@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -23,5 +25,54 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// T1 : réservation (niveau 1 : R1 à R4, montant à 0 pour l'instant).
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+    $d = Flight::request()->data->getData();
+
+    // Lecture des champs : toujours du texte (un champ absent ou tableau devient '')
+    $lire = static fn (string $cle): string => is_string($d[$cle] ?? null) ? $d[$cle] : '';
+    $client = trim($lire('client'));
+    $menu = $lire('menu');
+    $couverts = trim($lire('couverts'));
+    $debut = trim($lire('date_debut'));
+    $fin = trim($lire('date_fin'));
+    $dateJour = trim($lire('date_jour'));
+
+    // Contrôles dans l'ordre : le premier refus s'affiche seul
+    $erreur = Validation::verifierR1($client, $couverts, $menu, $pdo);
+    $erreur ??= Validation::lireDate($dateJour) === null
+        ? 'R2 : la date du jour doit être au format AAAA-MM-JJ et exister vraiment.'
+        : null;
+    $erreur ??= Validation::verifierR2($debut, $fin);
+    // T3 (B) : à décommenter quand src/Disponibilite.php sera poussé
+    // $erreur ??= \App\Disponibilite::verifierR3($dateJour, $debut);
+    // $erreur ??= \App\Disponibilite::verifierR4($pdo, $debut, $fin, (int) $couverts);
+
+    if ($erreur === null) {
+        $stmt = $pdo->prepare(
+            "INSERT INTO reservations
+                (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :dateJour)"
+        );
+        $stmt->execute([
+            ':client' => $client, ':menu' => $menu, ':couverts' => (int) $couverts,
+            ':debut' => $debut, ':fin' => $fin, ':dateJour' => $dateJour,
+        ]);
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' confirmée pour ' . $client
+            . ' (montant : 0 Ar pour l\'instant).';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $erreur ?? $message,
+        'type' => $erreur === null ? 'succes' : 'erreur',
+        'saisie' => $erreur === null ? [] : $d,
+        'dateJour' => Validation::lireDate($dateJour) !== null ? $dateJour : '2026-03-02',
+    ]);
+});
+
+
 
 Flight::start();
