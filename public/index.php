@@ -31,7 +31,7 @@ Flight::route('POST /reserver', function () {
     $d = Flight::request()->data->getData();
 
     // Lecture des champs : toujours du texte (un champ absent ou tableau devient '')
-    $lire = static fn (string $cle): string => is_string($d[$cle] ?? null) ? $d[$cle] : '';
+    $lire = static fn(string $cle): string => is_string($d[$cle] ?? null) ? $d[$cle] : '';
     $client = trim($lire('client'));
     $menu = $lire('menu');
     $couverts = trim($lire('couverts'));
@@ -45,22 +45,36 @@ Flight::route('POST /reserver', function () {
         ? 'R2 : la date du jour doit être au format AAAA-MM-JJ et exister vraiment.'
         : null;
     $erreur ??= Validation::verifierR2($debut, $fin);
+
+
     // T3 (B) : à décommenter quand src/Disponibilite.php sera poussé
-    // $erreur ??= \App\Disponibilite::verifierR3($dateJour, $debut);
-    // $erreur ??= \App\Disponibilite::verifierR4($pdo, $debut, $fin, (int) $couverts);
+    if ($erreur === null) {
+        $erreur = DelaiPreparation::verifier($dateJour, $debut);
+    }
 
     if ($erreur === null) {
+        $erreur = Disponibilite::verifier($pdo, $debut, $fin, (int) $couverts);
+    }
+
+    if ($erreur === null) {
+        $montant = Prix::calculer($pdo, $menu, (int) $couverts, $debut, $fin, $dateJour);
+
         $stmt = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :dateJour)"
+             VALUES (:client, :menu, :couverts, :debut, :fin, :montant, 'confirmee', :dateJour)"
         );
         $stmt->execute([
-            ':client' => $client, ':menu' => $menu, ':couverts' => (int) $couverts,
-            ':debut' => $debut, ':fin' => $fin, ':dateJour' => $dateJour,
+            ':client' => $client,
+            ':menu' => $menu,
+            ':couverts' => (int) $couverts,
+            ':debut' => $debut,
+            ':fin' => $fin,
+            ':montant' => $montant,
+            ':dateJour' => $dateJour,
         ]);
         $message = 'Réservation n° ' . $pdo->lastInsertId() . ' confirmée pour ' . $client
-            . ' (montant : 0 Ar pour l\'instant).';
+            . ' (montant : ' . number_format($montant, 0, '', ' ') . ' Ar).';
     }
 
     Flight::render('accueil', [
