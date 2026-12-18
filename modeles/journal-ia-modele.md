@@ -13,7 +13,11 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
+<<<<<<< Updated upstream:modeles/journal-ia-modele.md
 | 1 | | | | | | |
+=======
+| 1 | 2026-12-18 14:44| Claude | fonction public static function verifierR2(string $debut, string $fin):  | gardée | N-01-08 | 4f09563|
+>>>>>>> Stashed changes:journal/journal-ia-modele.md
 | 2 | | | | | | |
 
 ## Bilan personnel
