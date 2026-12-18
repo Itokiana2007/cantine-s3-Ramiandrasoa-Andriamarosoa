@@ -15,16 +15,21 @@
 | 2026-12-18 14:40 | Niveau 1 , mise en place des règles R1 et R2 pour le formulaire | 4f09563 | N1-01-08 |  |
 | 2026-12-18 15:15 | T6 , annulation avec règle R8 | 94b9421 | N2-10-14 |  |
 
-
 ## Difficultés rencontrées
+- Installation de composer , la commande dans le .md ne marchait pas sur mon OS. 
 
 
 
 ## Apprentissages
 
-Meilleur compréhension des branches sur github pour ne pas écraser le travail de l'autre si jamais. J'ai appris également l'existence de composer (qui n'a pas fonctionné pour mon projet); j'ai lancé avec /opt/lampp/bin/php -S localhost:8001 -t public.
-J'ai appris l'existence de ce genre de syntaxe suite à une réponse de Claude : @return array{0: bool, 1: string}
-J'ai appris qu'on pouvait faire : 
+- Meilleur compréhension des branches sur github pour ne pas écraser le travail de l'autre si jamais. 
+- J'ai appris également l'existence de composer (qui n'a pas fonctionné pour mon projet); j'ai lancé avec /opt/lampp/bin/php -S localhost:8001 -t public , puis j'ai du utiliser chatgpt pour m'aider à installer correctement composer sur Arch avec 
+```bash
+sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer 
+```
+- J'ai appris l'existence de ce genre de syntaxe suite à une réponse de Claude : @return array{0: bool, 1: string}
+- J'ai appris qu'on pouvait faire : 
+pour compléter la requête comme avec les "?" en java 
 ```php 
 $stmt = $pdo->prepare(
             "UPDATE reservations
@@ -34,4 +39,4 @@ $stmt = $pdo->prepare(
         $stmt->execute([':dateJour' => $dateJour, ':remb' => $remboursement, ':id' => $id]);
 
 ```
-pour compléter la requête comme avec les "?" en java 
+- J'ai appris que strict_types=1 rendait php plus stricte 
